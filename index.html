@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Frase del Giorno</title>
+<style>
+  body {
+    margin: 0;
+    background-color: #f5f1e9; /* crema */
+    color: #000;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 20px;
+  }
+  #frase {
+    font-size: 2rem;
+    max-width: 90%;
+    z-index: 10;
+    position: relative;
+  }
+  .cuoricino {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    color: #e63946;
+    user-select: none;
+    pointer-events: none;
+    animation-name: floatUp;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+  @keyframes floatUp {
+    0% {
+      transform: translateY(100vh) translateX(0) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-10vh) translateX(20px) rotate(360deg);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="frase"></div>
+
+<script>
+// Lista delle frasi
+const frasi = [
+  "Ti voglio tanto bene amorino <3",
+  "Sei il mio pasticcino non nom :3",
+  "Un bacino per te, mwah!",
+  "Abbraccino in arrivo, stai pronto :o",
+  "Sei il mio pookie B)",
+  "Mi manchi tanto, spero di vederci presto :)",
+  "Gay :p"
+];
+
+// Funzione per scegliere una frase casuale
+function fraseCasuale() {
+  return frasi[Math.floor(Math.random() * frasi.length)];
+}
+
+// Mostro la frase casuale
+document.getElementById('frase').innerHTML = fraseCasuale();
+
+// Funzione per creare cuoricini animati
+function creaCuoricini(num) {
+  for(let i = 0; i < num; i++) {
+    const c = document.createElement('div');
+    c.classList.add('cuoricino');
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.animationDuration = (5 + Math.random() * 5) + 's';
+    c.style.fontSize = (12 + Math.random() * 10) + 'px';
+    c.style.opacity = Math.random() * 0.8 + 0.2;
+    c.style.animationDelay = (Math.random() * 5) + 's';
+    c.textContent = '❤️';
+    document.body.appendChild(c);
+  }
+}
+
+// Creo 20 cuoricini
+creaCuoricini(20);
+</script>
+
+</body>
+</html>
